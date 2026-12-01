@@ -1,0 +1,10 @@
+// Stubs de l'API Xposed (82) : utilisés uniquement à la compilation.
+// Les vraies classes sont fournies par Vector à l'exécution.
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}

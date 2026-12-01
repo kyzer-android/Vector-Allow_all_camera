@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.kyzerandroid.cameraunlock'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.kyzerandroid.cameraunlock'
+        minSdk 30
+        targetSdk 35
+        versionCode 2
+        versionName '1.1'
+    }
+
+    buildTypes {
+        release {
+            // Pas de R8 : il supprimerait la classe de hook (référencée seulement par assets/xposed_init)
+            minifyEnabled false
+            // Signature debug : suffisant pour un module perso
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // compileOnly : l'API Xposed ne doit PAS être embarquée dans l'APK
+    compileOnly project(':xposed-stubs')
+}
